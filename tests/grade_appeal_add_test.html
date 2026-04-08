@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grade Appeal Add Test</title>
+</head>
+<body>
+  <h2>Add Grade Appeal</h2>
+
+  <input type="number" id="student_id" placeholder="Student ID"><br><br>
+  <input type="number" id="course_id" placeholder="Course ID"><br><br>
+  <input type="text" id="reason" placeholder="Reason"><br><br>
+  <input type="text" id="status" placeholder="Status"><br><br>
+
+  <button id="addBtn">Add Appeal</button>
+
+  <script>
+    document.getElementById("addBtn").addEventListener("click", () => {
+      fetch("/backend/api/grade_appeal_add.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          student_id: Number(document.getElementById("student_id").value),
+          course_id: Number(document.getElementById("course_id").value),
+          reason: document.getElementById("reason").value,
+          status: document.getElementById("status").value
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        console.log(data);
+        alert(JSON.stringify(data));
+      })
+      .catch(err => alert("Error: " + err.message));
+    });
+  </script>
+</body>
+</html>

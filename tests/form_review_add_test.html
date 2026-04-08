@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Form Review Add Test</title>
+</head>
+<body>
+  <h2>Add Form Review</h2>
+
+  <input type="number" id="form_id" placeholder="Form ID"><br><br>
+  <input type="number" id="reviewer_id" placeholder="Reviewer ID"><br><br>
+  <input type="text" id="review_status" placeholder="Review Status"><br><br>
+  <input type="text" id="comments" placeholder="Comments"><br><br>
+
+  <button id="addBtn">Add Review</button>
+
+  <script>
+    document.getElementById("addBtn").addEventListener("click", () => {
+      fetch("/backend/api/form_review_add.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          form_id: Number(document.getElementById("form_id").value),
+          reviewer_id: Number(document.getElementById("reviewer_id").value),
+          review_status: document.getElementById("review_status").value,
+          comments: document.getElementById("comments").value
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        console.log(data);
+        alert(JSON.stringify(data));
+      })
+      .catch(err => alert("Error: " + err.message));
+    });
+  </script>
+</body>
+</html>

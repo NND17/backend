@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Courses Test</title>
+</head>
+<body>
+
+<h2>Get All Courses</h2>
+<button onclick="getCourses()">Load Courses</button>
+
+<pre id="result"></pre>
+
+<script>
+function getCourses() {
+  fetch("http://localhost/backend/api/academic/courses_get.php")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+    });
+}
+</script>
+
+</body>
+</html>
