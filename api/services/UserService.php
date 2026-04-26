@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../../config/db.php';
 
 function getAllUsers(): array {
     $pdo = db();
     $stmt = $pdo->query("
-        SELECT user_id, full_name, email, password, role
+        SELECT user_id, full_name, email, role
         FROM users
         ORDER BY user_id ASC
     ");

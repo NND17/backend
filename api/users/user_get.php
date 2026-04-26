@@ -1,5 +1,5 @@
 <?php
-require_once "../config/db.php";
+require_once "../../config/db.php";
 
 header("Content-Type: application/json");
 
@@ -15,13 +15,13 @@ try {
     $users = $stmt->fetchAll();
 
     echo json_encode([
-        "ok" => true,
+        "success" => true,
         "data" => $users
     ]);
-
 } catch (Exception $e) {
     echo json_encode([
-        "ok" => false,
-        "error" => $e->getMessage()
+        "success" => false,
+        "message" => "Internal server error"
     ]);
 }
+?>
